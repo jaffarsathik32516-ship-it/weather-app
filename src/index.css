@@ -1,0 +1,47 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { min-height: 100vh; font: 1rem/1.5 system-ui, sans-serif; color: #e8edf7; background: #111a2e; }
+
+/* Mobile first: one column */
+.app { --sky: #2c4a86; width: min(960px, 100% - 24px); margin-inline: auto; padding-block: 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.app.sunny { --sky: #1565a8; }
+.app.cloudy { --sky: #475877; }
+.app.rainy { --sky: #1f5663; }
+.app.storm { --sky: #45356e; }
+
+header { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+h1 { font-size: clamp(1.5rem, 4vw, 2.2rem); line-height: 1.2; }
+button { border: 1px solid #3a4a70; border-radius: 999px; padding: 8px 14px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+button:hover { background: #23304f; }
+:focus-visible { outline: 3px solid #ffd166; outline-offset: 2px; }
+.unit { white-space: nowrap; }
+
+.search { display: flex; gap: 8px; }
+.search input { flex: 1; min-width: 0; padding: 12px 18px; border: 1px solid #3a4a70; border-radius: 999px; background: #1c2845; color: inherit; font: inherit; }
+.search button { background: #3d5ee8; border-color: #3d5ee8; }
+.quick { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.current { background: var(--sky); color: #fff; border-radius: 24px; padding: 28px 16px; text-align: center; }
+.icon { font-size: 5rem; line-height: 1.2; }
+.temp { font-size: clamp(3.5rem, 14vw, 6rem); font-weight: 800; line-height: 1; margin-block: 8px; }
+ul { list-style: none; }
+.details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 24px; }
+.details li { display: flex; flex-direction: column; background: rgba(0, 0, 0, 0.22); border-radius: 14px; padding: 12px 4px; }
+.details span { font-size: 0.8rem; }
+
+.week { background: #1c2845; border-radius: 24px; padding: 20px 16px; }
+.forecast li { display: grid; grid-template-columns: 40px 28px 48px minmax(0, 1fr) 48px; align-items: center; gap: 8px; padding-block: 14px; border-top: 1px solid #2f3d61; }
+small { color: #a7b3cc; font-size: 0.9rem; text-align: right; }
+.bar { position: relative; height: 6px; border-radius: 6px; background: #2f3d61; }
+.bar span { position: absolute; top: 0; bottom: 0; border-radius: 6px; background: linear-gradient(90deg, #6ec6ff, #ffb347); }
+
+.error { color: #ff9d94; }
+footer { font-size: 0.8rem; color: #a7b3cc; text-align: center; }
+a { color: #9db4ff; }
+
+/* Tablet and desktop: current weather and forecast side by side */
+@media (min-width: 760px) {
+  .app { padding-block: 40px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .app > * { grid-column: 1 / -1; }
+  .app > .current, .app > .week { grid-column: auto; }
+}
+.day-icon { display: flex; font-size: 1.6rem; }
